@@ -1,0 +1,286 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "list_classes",
+      "description": "List all classes (e.g. JSS 1, Primary 4) in the school.",
+      "parameters": { "type": "object", "properties": {} }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "create_class",
+      "description": "Create a new class.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "description": "e.g. \"JSS 1\"" },
+          "level": { "type": "integer", "description": "Ordering number, lower = earlier" }
+        },
+        "required": ["name"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "list_arms",
+      "description": "List the arms (e.g. Blue, Gold) within a class.",
+      "parameters": {
+        "type": "object",
+        "properties": { "classId": { "type": "string" } },
+        "required": ["classId"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "create_class_arm",
+      "description": "Create a new arm (section) within a class.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "classId": { "type": "string" },
+          "name": { "type": "string", "description": "e.g. \"Blue\"" }
+        },
+        "required": ["classId", "name"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "list_sessions",
+      "description": "List academic sessions (school years), e.g. 2025/2026.",
+      "parameters": { "type": "object", "properties": {} }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "create_session",
+      "description": "Create a new academic session.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "label": { "type": "string", "description": "e.g. \"2025/2026\"" },
+          "current": { "type": "boolean" }
+        },
+        "required": ["label"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "list_terms",
+      "description": "List terms (e.g. First Term, Second Term) across all sessions.",
+      "parameters": { "type": "object", "properties": {} }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "create_term",
+      "description": "Create a new term within an academic session.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sessionId": { "type": "string" },
+          "label": { "type": "string", "description": "e.g. \"First Term\"" },
+          "current": { "type": "boolean" }
+        },
+        "required": ["sessionId", "label"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "list_students",
+      "description": "List students, optionally filtered to one class arm.",
+      "parameters": {
+        "type": "object",
+        "properties": { "classArmId": { "type": "string", "description": "Optional" } }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "add_student",
+      "description": "Enroll a new student.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "admissionNumber": { "type": "string" },
+          "fullName": { "type": "string" },
+          "dateOfBirth": { "type": "string", "description": "YYYY-MM-DD, optional" },
+          "gender": { "type": "string" },
+          "classArmId": { "type": "string", "description": "Optional; look it up via list_classes/list_arms first" },
+          "guardianName": { "type": "string" },
+          "guardianPhone": { "type": "string" },
+          "guardianEmail": { "type": "string" }
+        },
+        "required": ["admissionNumber", "fullName"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "delete_student",
+      "description": "Permanently remove a student record. Only use this when the user clearly confirms they want a student deleted.",
+      "parameters": {
+        "type": "object",
+        "properties": { "studentId": { "type": "string" } },
+        "required": ["studentId"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "mark_attendance",
+      "description": "Record attendance for one or more students on a given date.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "date": { "type": "string", "description": "YYYY-MM-DD" },
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "studentId": { "type": "string" },
+                "status": { "type": "string", "enum": ["PRESENT", "ABSENT", "LATE", "EXCUSED"] },
+                "remarks": { "type": "string" }
+              },
+              "required": ["studentId", "status"]
+            }
+          }
+        },
+        "required": ["date", "entries"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "list_subjects",
+      "description": "List subjects taught at the school.",
+      "parameters": { "type": "object", "properties": {} }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "create_subject",
+      "description": "Create a new subject.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "code": { "type": "string" }
+        },
+        "required": ["name"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "record_scores",
+      "description": "Record continuous assessment (out of 40) and exam (out of 60) scores for students, for one subject and term.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "subjectId": { "type": "string" },
+          "termId": { "type": "string" },
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "studentId": { "type": "string" },
+                "caScore": { "type": "number" },
+                "examScore": { "type": "number" }
+              },
+              "required": ["studentId"]
+            }
+          }
+        },
+        "required": ["subjectId", "termId", "entries"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_report_card",
+      "description": "Get a student's full report card (all subject scores, grades and average) for a term.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "studentId": { "type": "string" },
+          "termId": { "type": "string" }
+        },
+        "required": ["studentId", "termId"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "list_fee_structures",
+      "description": "List the fee amounts set up per class per term.",
+      "parameters": { "type": "object", "properties": {} }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "create_fee_structure",
+      "description": "Set up a fee (e.g. Tuition) for a class in a term.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "classId": { "type": "string" },
+          "termId": { "type": "string" },
+          "name": { "type": "string" },
+          "amount": { "type": "number", "description": "In Naira" }
+        },
+        "required": ["classId", "termId", "name", "amount"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "generate_invoices",
+      "description": "Generate invoices for every student in a class arm, for a term, based on that class's fee structures.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "classArmId": { "type": "string" },
+          "termId": { "type": "string" }
+        },
+        "required": ["classArmId", "termId"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "list_student_invoices",
+      "description": "List a student's invoices and payment status.",
+      "parameters": {
+        "type": "object",
+        "properties": { "studentId": { "type": "string" } },
+        "required": ["studentId"]
+      }
+    }
+  }
+]
