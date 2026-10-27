@@ -11,7 +11,9 @@ spring:
     name: schoolmate-backend
 
   datasource:
-    url: ${DB_URL:jdbc:postgresql://ep-xxxx.neon.tech/schoolmate?sslmode=require}
+    # Real values come from DB_URL/DB_USER/DB_PASSWORD env vars in every real environment — these
+    # are just a harmless local-Postgres fallback so the app doesn't hardcode any one provider.
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/schoolmate}
     username: ${DB_USER:schoolmate}
     password: ${DB_PASSWORD:changeme}
     hikari:
@@ -39,6 +41,20 @@ spring:
   jackson:
     default-property-inclusion: non_null
 
+  mail:
+    host: ${SMTP_HOST:smtp.zeptomail.com}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USERNAME:emailapikey}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          ssl:
+            protocols: TLSv1.2
+
 app:
   jwt:
     secret: ${JWT_SECRET:change-this-to-a-long-random-secret-in-env}
@@ -63,12 +79,12 @@ app:
     api-key: ${TERMII_API_KEY:xxx}
     sender-id: ${TERMII_SENDER_ID:Schoolmate}
     base-url: https://api.ng.termii.com
+  sms:
+    enabled: ${SMS_ENABLED:false}
 
-  zeptomail:
-    token: ${ZEPTOMAIL_TOKEN:xxx}
-    from-address: ${ZEPTOMAIL_FROM:no-reply@schoolmate.feuxlabs.com.ng}
-    from-name: Schoolmate
-    base-url: https://api.zeptomail.com/v1.1/email
+  mail:
+    from-address: ${MAIL_FROM:noreply@feuxlabs.com.ng}
+    from-name: ${MAIL_FROM_NAME:Schoolmate}
 
   groq:
     api-key: ${GROQ_API_KEY:}
