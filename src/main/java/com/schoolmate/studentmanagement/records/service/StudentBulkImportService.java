@@ -19,6 +19,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 /**
  * Parses a spreadsheet of students (.xlsx/.xls/.csv-as-xlsx) and creates them in bulk.
@@ -131,7 +132,7 @@ public class StudentBulkImportService {
 
         studentRepository.save(student);
     }
-}
+
     private String cell(Row row, int index) {
         Cell c = row.getCell(index);
         return c == null ? "" : dataFormatter.formatCellValue(c).trim();
